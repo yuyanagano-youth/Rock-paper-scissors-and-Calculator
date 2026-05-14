@@ -1,0 +1,33 @@
+﻿@page
+@model Work3Model
+@{
+    ViewData["Title"] = "Work3";
+}
+
+<div class="container">
+    <div class="row">
+
+        <div class="col">
+        </div>
+    
+        <div class="text-center col-7">
+            <h1 class="mb-1">演習3</h1>
+            <h2 class="mb-5">@Model.Message</h2>
+            @if (Model.CpuHand != null)
+            {
+                <p>あなたの手：@Model.Hand ／ CPUの手：@Model.CpuHand</p>
+            }
+        <form method="post" asp-page-handler="Send">
+                <button type="submit" id="Hand_G" name="Hand" value="グー" class="btn btn-outline-primary mb-1">グー</button>
+                <button type="submit" id="Hand_T" name="Hand" value="チョキ" class="btn btn-outline-primary mb-1">チョキ</button>
+                <button type="submit" id="Hand_P" name="Hand" value="パー" class="btn btn-outline-primary mb-1">パー</button>
+            <p>@Model.Result</p>
+        </form>
+
+        </div>
+
+        <div class="col">
+        </div>
+    </div>
+
+</div>

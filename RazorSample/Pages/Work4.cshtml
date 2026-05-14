@@ -1,0 +1,45 @@
+﻿@page
+@model Work4Model
+@{
+    ViewData["Title"] = "Work4";
+}
+
+<div class="container">
+    <div class="row">
+
+        <div class="col">
+        </div>
+    
+        <div class="text-center col-7">
+
+            <h2>簡単電卓</h2>
+
+            <form method="post">
+                <input type="number" asp-for="Num1" step="any">
+                <span> と </span>
+                <input type="number" asp-for="Num2" step="any">
+                <br /><br />
+    
+                <button type="submit" asp-page-handler="Add">＋</button>
+                <button type="submit" asp-page-handler="Sub">－</button>
+                <button type="submit" asp-page-handler="Mul">×</button>
+                <button type="submit" asp-page-handler="Div">÷</button>
+            </form>
+
+            @if (Model.ShowResult)
+            {
+                <h3 style="color: black;">計算結果：@Model.Answer</h3>
+            }
+            @if (Model.DivisionByZero)
+            {
+                <h3 style="color: red;">0で割ることはできません</h3>
+            }
+
+        </div>
+
+        <div class="col">
+        </div>
+    </div>
+
+</div>
+

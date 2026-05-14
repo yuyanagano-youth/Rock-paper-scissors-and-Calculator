@@ -1,0 +1,26 @@
+﻿@page
+@model Work2Model
+@{
+    ViewData["Title"] = "Work2";
+}
+
+<div class="container">
+    <div class="row">
+
+        <div class="col">
+        </div>
+    
+        <div class="text-center col-7">
+        <h1 class="mb-1">演習2</h1>
+        <form method="post" asp-page-handler="Send">
+                <input class="form-control bg-light mb-3" asp-for="UserName">
+            <button type="submit" class="btn btn-outline-primary mb-1">送信</button>
+            <p>@Model.ThanksMessage</p>
+        </form>
+        </div>
+
+        <div class="col">
+        </div>
+    </div>
+
+</div>
